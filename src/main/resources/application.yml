@@ -1,0 +1,28 @@
+nyagram:
+  bot-token: "ВАШ_ТОКЕН_БОТА"
+  bot-username: "MyWeatherBot"
+  mode: POLLING
+  worker-thread-count: 10
+  
+  state-repository:
+    type: memory
+  fsm:
+    ttl-minutes: 60
+
+weather:
+  # Получите ключ здесь: https://openweathermap.org/api
+  api-key: "ВАШ_OPENWEATHER_API_KEY"
+
+spring:
+  application:
+    name: WeatherBot
+  datasource:
+    url: jdbc:h2:mem:weatherdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
